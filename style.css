@@ -1,0 +1,101 @@
+/* Custom Styles for GiyaCart Admin */
+
+:root {
+    --primary: #064e3b;
+    --primary-light: #059669;
+    --accent: #fbbf24;
+    --bg-main: #f8fafc;
+    --card-bg: rgba(255, 255, 255, 0.8);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #cbd5e1;
+}
+
+/* Glassmorphism Refinements */
+.glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border-bottom: 1px solid rgba(203, 213, 225, 0.5);
+}
+
+/* Sidebar Item Hover Effects */
+.sidebar-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar-item::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.2s ease-out;
+}
+
+.sidebar-item:hover::after {
+    transform: scaleY(0.5);
+}
+
+.sidebar-item.active::after {
+    transform: scaleY(1);
+    background: white;
+}
+
+/* Card Hover Effects */
+.stat-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Map Grid Animations */
+@keyframes pulse-emerald {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+.map-grid-cell.active-aisle {
+    animation: pulse-emerald 3s infinite ease-in-out;
+}
+
+/* Typography Enhancements */
+h1, h2, h3 {
+    letter-spacing: -0.025em;
+}
+
+/* Form Styling */
+input:focus, select:focus {
+    box-shadow: 0 0 0 4px rgba(6, 78, 59, 0.1);
+}
+
+/* Status Badges */
+.badge {
+    @apply px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider;
+}
+
+.badge-success { background-color: #ecfdf5; color: #059669; }
+.badge-warning { background-color: #fffbeb; color: #d97706; }
+.badge-danger { background-color: #fef2f2; color: #dc2626; }

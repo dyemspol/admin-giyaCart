@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | GiyaCart Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+        .sidebar-item.active { background: linear-gradient(to right, #064e3b, #065f46); color: white; box-shadow: 0 4px 15px rgba(6, 78, 59, 0.2); }
+        .animate-fade-in { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Logo Contrast Improvement */
+        .logo-contrast {
+            filter: drop-shadow(0 2px 4px rgba(6, 78, 59, 0.2));
+            transition: all 0.3s ease;
+        }
+        .logo-container {
+            background: #f0fdf4; /* Very light emerald background to ensure logo visibility */
+            border-radius: 12px;
+            padding: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-hidden">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-white border-r border-slate-200 z-50 transition-all duration-300">
+        <div class="p-6">
+            <div class="flex items-center gap-3">
+                <div class="logo-container">
+                    <img src="logo2.png" alt="GiyaCart Logo" class="w-10 h-10 object-contain logo-contrast">
+                </div>
+                <h1 class="text-xl font-bold text-emerald-900">GiyaCart <span class="text-emerald-500 text-sm block -mt-1 font-medium">Admin</span></h1>
+            </div>
+        </div>
+
+        <nav class="mt-4 px-4 space-y-1">
+            <a href="index.html" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-slate-100 transition-all duration-200">
+                <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                <span class="font-medium">Dashboard</span>
+            </a>
+            <a href="products.html" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-slate-100 transition-all duration-200">
+                <i data-lucide="package" class="w-5 h-5"></i>
+                <span class="font-medium">Products</span>
+            </a>
+            <a href="layout.html" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-slate-100 transition-all duration-200">
+                <i data-lucide="map" class="w-5 h-5"></i>
+                <span class="font-medium">Store Layout</span>
+            </a>
+            <a href="mapping.html" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-slate-100 transition-all duration-200">
+                <i data-lucide="git-branch" class="w-5 h-5"></i>
+                <span class="font-medium">Aisle Mapping</span>
+            </a>
+            <a href="analytics.html" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-slate-100 transition-all duration-200">
+                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                <span class="font-medium">Analytics</span>
+            </a>
+            <div class="pt-4 mt-4 border-t border-slate-100">
+                <a href="settings.html" class="sidebar-item active flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span class="font-medium">Settings</span>
+                </a>
+                <a href="login.html" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl text-rose-500 hover:bg-rose-50 hover:text-rose-600 transition-all duration-200">
+                    <i data-lucide="log-out" class="w-5 h-5"></i>
+                    <span class="font-medium">Logout</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="absolute bottom-8 left-4 right-4 p-4 bg-emerald-50 rounded-2xl border border-emerald-100">
+            <p class="text-xs text-emerald-800 font-semibold mb-1">Gaisano Tagum Branch</p>
+            <p class="text-[10px] text-emerald-600">Last updated: Today, 10:45 AM</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-64 h-screen overflow-y-auto bg-slate-50/50">
+        <!-- Top Navbar -->
+        <header class="h-20 glass sticky top-0 px-8 flex items-center justify-between border-b border-slate-200/50 z-40">
+            <h2 class="text-xl font-bold text-slate-800">System Settings</h2>
+            <div class="flex items-center gap-6">
+                <button class="relative p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-colors">
+                    <i data-lucide="bell" class="w-5 h-5"></i>
+                    <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full border-2 border-white"></span>
+                </button>
+                <div class="h-8 w-px bg-slate-200"></div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right">
+                        <p class="text-sm font-semibold text-slate-800 leading-none">Khristiann Castador</p>
+                        <p class="text-xs text-slate-500 mt-1">Super Admin</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-600 to-emerald-400 p-0.5 shadow-md">
+                        <img src="https://ui-avatars.com/api/?name=Khristiann+Castador&background=064e3b&color=fff" alt="Avatar" class="w-full h-full rounded-full border-2 border-white">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div id="content-area" class="p-8 max-w-5xl mx-auto space-y-8 animate-fade-in">
+            <!-- Profile Section -->
+            <div class="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
+                <div class="p-8 border-b border-slate-50">
+                    <h3 class="text-lg font-bold text-slate-800">Admin Profile</h3>
+                    <p class="text-sm text-slate-500">Manage your account information and security.</p>
+                </div>
+                <div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-slate-700">Full Name</label>
+                        <input type="text" value="Khristiann Castador" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none transition-all">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-slate-700">Email Address</label>
+                        <input type="email" value="admin@giyacart.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none transition-all">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-slate-700">Role</label>
+                        <input type="text" value="Super Admin" readonly class="w-full px-4 py-3 rounded-xl border border-slate-100 bg-slate-50 text-slate-500 outline-none">
+                    </div>
+                    <div class="flex items-end">
+                        <button class="px-6 py-3 bg-slate-800 text-white rounded-xl font-bold hover:bg-slate-900 transition-all">Change Password</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Store Configuration -->
+            <div class="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
+                <div class="p-8 border-b border-slate-50">
+                    <h3 class="text-lg font-bold text-slate-800">Store Configuration</h3>
+                    <p class="text-sm text-slate-500">Control store-wide parameters and regional settings.</p>
+                </div>
+                <div class="p-8 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700">Store Branch Name</label>
+                            <input type="text" value="Gaisano Grocery - Tagum City" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none transition-all">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700">Currency Symbol</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none bg-white">
+                                <option>PHP (₱)</option>
+                                <option>USD ($)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-slate-50 flex items-center justify-between">
+                        <div>
+                            <p class="font-bold text-slate-700">Maintenance Mode</p>
+                            <p class="text-xs text-slate-500">Temporarily disable customer app access during updates.</p>
+                        </div>
+                        <button class="w-12 h-6 bg-slate-200 rounded-full relative transition-all hover:bg-slate-300">
+                            <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full shadow-sm"></div>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-8 bg-slate-50 flex justify-end">
+                    <button class="px-8 py-3 bg-emerald-700 text-white rounded-xl font-bold shadow-lg shadow-emerald-700/20 hover:bg-emerald-800 transition-all">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | GiyaCart Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { 
+            font-family: 'Outfit', sans-serif;
+            background: radial-gradient(circle at top right, #ecfdf5, #f8fafc);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 25px 50px -12px rgba(6, 78, 59, 0.1);
+        }
+        .animate-slide-up {
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .logo-container {
+            background: #f0fdf4;
+            border-radius: 16px;
+            padding: 8px;
+            box-shadow: 0 4px 12px rgba(6, 78, 59, 0.05);
+        }
+    </style>
+</head>
+<body class="p-6">
+    <div class="w-full max-w-md animate-slide-up">
+        <!-- Logo Area -->
+        <div class="flex flex-col items-center mb-8">
+            <div class="logo-container mb-4">
+                <img src="logo2.png" alt="GiyaCart Logo" class="w-16 h-16 object-contain">
+            </div>
+            <h1 class="text-3xl font-bold text-emerald-900">GiyaCart</h1>
+            <p class="text-emerald-600 font-medium">Administrative Portal</p>
+        </div>
+
+        <!-- Auth Card -->
+        <div class="glass-card rounded-[2rem] p-8 md:p-10">
+            <div id="login-form" class="space-y-6">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-slate-800">Welcome Back</h2>
+                    <p class="text-slate-500 text-sm mt-1">Please enter your details to sign in.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-slate-700 ml-1">Email Address</label>
+                        <div class="relative">
+                            <i data-lucide="mail" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                            <input type="email" placeholder="admin@giyacart.com" class="w-full pl-12 pr-4 py-3.5 bg-white/50 border border-slate-200 rounded-2xl focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-slate-700 ml-1">Password</label>
+                        <div class="relative">
+                            <i data-lucide="lock" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                            <input type="password" placeholder="••••••••" class="w-full pl-12 pr-4 py-3.5 bg-white/50 border border-slate-200 rounded-2xl focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 outline-none transition-all">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between text-sm">
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <input type="checkbox" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
+                        <span class="text-slate-600 group-hover:text-slate-800 transition-colors">Remember me</span>
+                    </label>
+                    <a href="#" class="text-emerald-700 font-semibold hover:text-emerald-800">Forgot password?</a>
+                </div>
+
+                <button onclick="window.location.href='index.html'" class="w-full py-4 bg-emerald-700 hover:bg-emerald-800 text-white rounded-2xl font-bold shadow-lg shadow-emerald-700/20 transition-all transform active:scale-[0.98]">
+                    Sign In
+                </button>
+
+                <p class="text-center text-slate-600 text-sm">
+                    Don't have an account? 
+                    <button onclick="toggleAuth()" class="text-emerald-700 font-bold hover:underline">Create account</button>
+                </p>
+            </div>
+
+            <div id="signup-form" class="space-y-6 hidden">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-slate-800">Create Account</h2>
+                    <p class="text-slate-500 text-sm mt-1">Join the GiyaCart administration team.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-slate-700 ml-1">Full Name</label>
+                        <div class="relative">
+                            <i data-lucide="user" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                            <input type="text" placeholder="John Doe" class="w-full pl-12 pr-4 py-3.5 bg-white/50 border border-slate-200 rounded-2xl focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-slate-700 ml-1">Email Address</label>
+                        <div class="relative">
+                            <i data-lucide="mail" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                            <input type="email" placeholder="admin@giyacart.com" class="w-full pl-12 pr-4 py-3.5 bg-white/50 border border-slate-200 rounded-2xl focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-slate-700 ml-1">Password</label>
+                        <div class="relative">
+                            <i data-lucide="lock" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                            <input type="password" placeholder="Create a strong password" class="w-full pl-12 pr-4 py-3.5 bg-white/50 border border-slate-200 rounded-2xl focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-slate-700 ml-1">Confirm Password</label>
+                        <div class="relative">
+                            <i data-lucide="shield-check" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                            <input type="password" placeholder="Repeat your password" class="w-full pl-12 pr-4 py-3.5 bg-white/50 border border-slate-200 rounded-2xl focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 outline-none transition-all">
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="window.location.href='index.html'" class="w-full py-4 bg-emerald-700 hover:bg-emerald-800 text-white rounded-2xl font-bold shadow-lg shadow-emerald-700/20 transition-all transform active:scale-[0.98]">
+                    Create Account
+                </button>
+
+                <p class="text-center text-slate-600 text-sm">
+                    Already have an account? 
+                    <button onclick="toggleAuth()" class="text-emerald-700 font-bold hover:underline">Sign in</button>
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <p class="text-center text-slate-400 text-xs mt-8">
+            &copy; 2026 GiyaCart Solutions. All rights reserved.
+        </p>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleAuth() {
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            
+            loginForm.classList.toggle('hidden');
+            signupForm.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
